@@ -10,13 +10,26 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Prêt de matériel</h1>
-        <li>
-            <a href="index.html">Accueil</a>
-            <a href="liste.html">Équipements</a>
-            <a href="formulaire.html">Nouveau prêt</a>
-        <li>
+    <header class="navbar navbar-expand-md bg-light px-3">
+        <h1 class="navbar-brand">Prêt de matériel</h1>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav-links">
+            ☰
+        </button>
+
+        <nav id="nav-links" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="liste.html">Équipements</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+                </li>
+            </ul>
+        </nav>
     </header>
 
     <main>
@@ -55,7 +68,6 @@
                     <td>En panne</td>
                     <td><a href="#">Voir</a></td>
                 </tr>
-
             </tbody>
         </table>
     </main>
