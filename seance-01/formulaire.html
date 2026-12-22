@@ -11,43 +11,71 @@
 </head>
 
 <body>
-    <header>
-        <h1>Prêt de matériel</h1>
-        <li>
-            <a href="index.html">Accueil</a>
-            <a href="liste.html">Équipements</a>
-            <a href="formulaire.html">Nouveau prêt</a>
-        <li>
+    <header class="navbar navbar-expand-md bg-light px-3">
+        <h1 class="navbar-brand">Prêt de matériel</h1>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav-links">
+            ☰
+        </button>
+
+        <nav id="nav-links" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="liste.html">Équipements</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+                </li>
+            </ul>
+        </nav>
     </header>
 
-    <main>
+    <main class="container my-5">
         <h2>Nouveau prêt</h2>
         <form action="#" method="post">
 
-            <label for="emprunteur">Nom de l'emprunteur</label>
-            <input type="text" id="emprunteur" name="name" required>
+            <div class="mb-3">
+                <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
+                <input type="text" class="form-control" id="emprunteur" name="name" required>
+            </div>
 
-            <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" required>
+            <div class="mb-3">
+                <label for="email" class="form-label">E-mail</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+            </div>
 
-            <label for="equipement">Équipement</label>
-            <select id="equipement" name="equipement">
-                <option value="VP-001">Vidéoprojecteur</option>
-                <option value="VP-002">Ordinateur portable</option>
-                <option value="VP-003">Tablette</option>
-                <option value="VP-004">Caméra vidéo</option>
-            </select>
+            <div class="mb-3">
+                <label for="equipement" class="form-label">Équipement</label>
+                <select class="form-select" id="equipement" name="equipement">
+                    <option value="VP-001">Vidéoprojecteur</option>
+                    <option value="VP-002">Ordinateur portable</option>
+                    <option value="VP-003">Tablette</option>
+                    <option value="VP-004">Caméra vidéo</option>
+                </select>
+            </div>
 
-            <label for="date_sortie">Date de sortie</label>
-            <input type="date" id="date_sortie" name="date_sortie" required>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="date_sortie" class="form-label">Date de sortie</label>
+                    <input type="date" class="form-control" id="date_sortie" name="date_sortie" required>
+                </div>
 
-            <label for="date_retour">Retour prévu</label>
-            <input type="date" id="date_retour" name="date_retour" required>
+                <div class="col-md-6 mb-3">
+                    <label for="date_retour" class="form-label">Retour prévu</label>
+                    <input type="date" class="form-control" id="date_retour" name="date_retour" required>
+                </div>
+            </div>
 
-            <label for="remarques">Remarques</label>
-            <textarea id="remarques" name="remarques" rows="3"></textarea>
+            <div class="mb-3">
+                <label for="remarques" class="form-label">Remarques</label>
+                <textarea class="form-control" id="remarques" name="remarques" rows="3"></textarea>
+            </div>
 
-            <button type="submit">Enregistrer le prêt</button>
+            <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
+
         </form>
 
     </main>
