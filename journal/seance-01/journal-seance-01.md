@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU005830|
 | **Nom et prénom** | RASAMIARIMANANA Zo Tsilavina |
 | **Date** | 22/12/26|
-| **Durée réelle** | |
+| **Durée réelle** |3h30min |
 | **Dépôt public** | https://github.com/Tsilavina-Zo/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | |
