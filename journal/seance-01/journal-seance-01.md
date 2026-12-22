@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |15:55 | 1 | Remplissage des ___, ajouts des 3 équipements, valider liste.html sur validator.w3.org, valider liste.html sur https://www.freeformatter.com/html-validator.html| validator.w3.org hors service : code 503 (code unavailable)| utiliser freeformatter.com pour valider liste.html|
-| | 2 | | | |
+| 16:25| 2 | remplir les input de formulaire.html et ajouter les autres équipements| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -43,11 +43,11 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : meta viewport sert à adapter l'affichage de la page à la taille de l'écran. thead sert regrouper  les lignes d'en-tête d'un tableau alors que tbody sert à regrouper les lignes contenants les données du tableau
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : id identifie un élément HTML mais name définit le nom du champ. C'est name car PHP récupère les données du formulaire grâce à cet attribut
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
