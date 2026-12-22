@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+|15:55 | 1 | Remplissage des ___, ajouts des 3 équipements, valider liste.html sur validator.w3.org, valider liste.html sur https://www.freeformatter.com/html-validator.html| validator.w3.org hors service : code 503 (code unavailable)| utiliser freeformatter.com pour valider liste.html|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
