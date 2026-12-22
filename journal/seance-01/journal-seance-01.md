@@ -34,8 +34,8 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 |15:55 | 1 | Remplissage des ___, ajouts des 3 équipements, valider liste.html sur validator.w3.org, valider liste.html sur https://www.freeformatter.com/html-validator.html| validator.w3.org hors service : code 503 (code unavailable)| utiliser freeformatter.com pour valider liste.html|
 | 16:25| 2 | remplir les input de formulaire.html et ajouter les autres équipements| | |
-| | 3 | | | |
-| | 4 | | | |
+| 17:07| 3 | amélioration de navbar, changer le style du formulaire, aligner le peid de la page | | |
+| 17:53| 4 |Capture d'écrans | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation se replie lorsque la largeur de l'écran est inférieure à 768 px. La classe `navbar-expand-md` commande ce seuil.
 
 ---
 
@@ -61,13 +61,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : partie 3 - navigation repliable avec bootstrap
+- **Essai seul avant le prompt** (durée, résultat) : 12min, J’ai essayé de créer une navigation responsive, mais j’avais des difficultés à faire fonctionner le repli sur mobile.
+- **Prompt envoyé** : Comment faire une navigation repliable avec Bootstrap et afficher les liens selon la largeur de l’écran ?
+- **Réponse retenue** (résumé) : Utiliser les classes navbar-expand-md, navbar-toggler et collapse navbar-collapse pour créer une navigation responsive.
 - **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :Test dans le navigateur en réduisant et en augmentant la largeur de l’écran.
+- **Apprentissage** (une phrase, avec vos mots) : J’ai appris que la classe navbar-expand-md permet de replier la navigation lorsque la largeur de l’écran est inférieure à 768 px.
 
 ### Échange n° 2
 
