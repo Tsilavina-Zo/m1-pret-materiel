@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 16:25| 2 | remplir les input de formulaire.html et ajouter les autres équipements| | |
 | 17:07| 3 | amélioration de navbar, changer le style du formulaire, aligner le peid de la page | | |
 | 17:53| 4 |Capture d'écrans | | |
-| | 5 | | | |
+| 18:28| 5 | créer la page détail| | |
 | | 6 | | | |
 
 ### Questions posées par le TP
