@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 17:07| 3 | amélioration de navbar, changer le style du formulaire, aligner le peid de la page | | |
 | 17:53| 4 |Capture d'écrans | | |
 | 18:28| 5 | créer la page détail| | |
-| | 6 | | | |
+| 18:57| 6 | A. créer la thème sombre| Le header restait clair en mode sombre à cause de la classe bg-light|J’ai supprimé bg-light pour adapter le header au thème sélectionné |
 
 ### Questions posées par le TP
 
