@@ -32,8 +32,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 08:31| 1 | Initialisation de la base de données SQLite, connexion à la base et création des tables à partir de schema.sql  | Connection PDO ATTR_ERRMODE | Documentation dans php.net|
-| | 2 | | | |
-| | 3 | | | |
+| 09:47| 2 | Avoir les données  par une requête SQL, Pastille dynamic| Coder en php en utilisant `<?= ... ?>` et `<?php echo ... ?>` | Faire des petites exercices pour les différencié|
+| 10:20| 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
