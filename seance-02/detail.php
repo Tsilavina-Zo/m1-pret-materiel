@@ -11,6 +11,15 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute([':id' => $id]);
 
 $equipement = $stmt->fetch();
+
+$sql = "SELECT * FROM prets
+        WHERE equipement_id = :id
+        ORDER BY date_sortie DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([':id' => $id]);
+
+$prets = $stmt->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -83,10 +92,31 @@ $equipement = $stmt->fetch();
             </div>
         </div>
 
-        <ul>
-            <li>Rakoto · 12/11 → 14/11</li>
-            <li>Rasoa · 03/11 → 05/11</li>
-        </ul>
+        <h3>Historique des prêts</h3>
+
+        <?php if (!empty($prets)): ?>
+
+            <ul>
+                <?php foreach ($prets as $pret): ?>
+                    <li>
+                        <?= e($pret['emprunteur']) ?>
+                        : <?= e($pret['date_sortie']) ?>
+                        -- <?= e($pret['date_retour_prevue']) ?>
+
+                        <?php if (!empty($pret['date_retour_effective'])): ?>
+                            (Retourné le <?= e($pret['date_retour_effective']) ?>)
+                        <?php else: ?>
+                            (Pas encore retourné)
+                        <?php endif; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+
+        <?php else: ?>
+
+            <p>Aucun historique de prêt pour cet équipement.</p>
+
+        <?php endif; ?>
 
     </main>
 
