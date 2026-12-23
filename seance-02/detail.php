@@ -4,6 +4,13 @@ require __DIR__ . '/inc/db.php';
 $pdo = connecter();
 
 $id = $_GET['id'] ?? '';
+
+$sql = "SELECT * FROM equipements WHERE id = :id";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([':id' => $id]);
+
+$equipement = $stmt->fetch();
 ?>
 
 <!DOCTYPE html>
@@ -50,13 +57,15 @@ $id = $_GET['id'] ?? '';
         <div class="container border border-2 m-5 p-4">
             <div class="row">
                 <div class="col">
-                    VP-001
+                    <?= e($equipement['reference']) ?>
                 </div>
+
                 <div class="col">
-                    Vidéoprojecteur
+                    <?= e($equipement['designation']) ?>
                 </div>
+
                 <div class="col">
-                    [Disponible]
+                    [<?= e($equipement['etat']) ?>]
                 </div>
             </div>
             <div class="row">
