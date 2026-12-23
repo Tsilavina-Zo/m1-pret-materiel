@@ -8,6 +8,13 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <?php
+    require __DIR__ . '/inc/db.php';
+
+    $pdo = connecter();
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+    ?>
+
 </head>
 <body>
     <header class="navbar navbar-expand-md bg-light px-3">
@@ -44,30 +51,14 @@
                 </tr>
             </thead>
             <tbody>
+                <?php foreach ($equipements as $eq): ?>
                 <tr>
-                    <td>VP-001</td>
-                    <td>Vidéoprojecteur</td>
-                    <td><span class="badge rounded-pill bg-success">Disponible</span></td>
-                    <td><a href="#" class="btn btn-outline-primary btn-sm">Voir</a></td>
+                    <td><?= e($eq['reference']) ?></td>
+                    <td><?= e($eq['designation']) ?></td>
+                    <td><?= e($eq['etat']) ?></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
                 </tr>
-                <tr>
-                    <td>VP-002</td>
-                    <td>Ordinateur portable</td>
-                    <td><span class="badge rounded-pill bg-warning text-dark">Prêté</span></td>
-                    <td><a href="#" class="btn btn-outline-primary btn-sm">Voir</a></td>
-                </tr>
-                <tr>
-                    <td>VP-003</td>
-                    <td>Tablette</td>
-                    <td><span class="badge rounded-pill bg-success">Disponible</span></td>
-                    <td><a href="#" class="btn btn-outline-primary btn-sm">Voir</a></td>
-                </tr>
-                <tr>
-                    <td>VP-004</td>
-                    <td>Caméra vidéo</td>
-                    <td><span class="badge rounded-pill bg-danger">En panne</span></td>
-                    <td><a href="#" class="btn btn-outline-primary btn-sm">Voir</a></td>
-                </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
     </main>
