@@ -33,7 +33,7 @@
 
                 <li class="nav-item">
                     <a class="nav-link <?= $pageActive === 'accueil' ? 'active' : '' ?>"
-                       href="index.html">Accueil</a>
+                       href="index.php">Accueil</a>
                 </li>
 
                 <li class="nav-item">
