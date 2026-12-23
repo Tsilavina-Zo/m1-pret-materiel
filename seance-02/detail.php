@@ -92,7 +92,12 @@ $prets = $stmt->fetchAll();
             </div>
             <div class="row">
                 <div class="col">
-                    <a href="formulaire.html"><button class="btn btn-primary">Emprunter</button></a>
+                    <?php if ($equipement['etat'] === 'Disponible'): ?>
+                        <a href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>"
+                        class="btn btn-primary">
+                            Emprunter
+                        </a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
