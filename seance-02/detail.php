@@ -1,3 +1,11 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+
+$id = $_GET['id'] ?? '';
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
