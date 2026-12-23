@@ -43,7 +43,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : Au premier exécution, le fichier sqlite est créer puis les tables sont initialisées. A la deuxième exécution, elle recrée les tables s'il n'existe pas encore mais s'il existe il efface tous et recrée les tables
+>`PDO::ERRMODE_EXCEPTION` : il permet de déclencher une exception PHP lorsqu'une erreur SQL survient
+>`.sqlite` n'est pas versionné car il a été mentionné dans le gitignore `data/*.sqlite`
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
