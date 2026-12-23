@@ -3,6 +3,81 @@ require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
 
+$erreurs = [];
+
+$nom = $_POST['name'] ?? '';
+$email = $_POST['email'] ?? '';
+$equipement = $_POST['equipement'] ?? '';
+$dateSortie = $_POST['date_sortie'] ?? '';
+$dateRetour = $_POST['date_retour'] ?? '';
+$remarques = $_POST['remarques'] ?? '';
+
+$equipementSelectionne = $_POST['equipement'] ?? $_GET['equipement'] ?? '';
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+    if (empty(trim($nom))) {
+        $erreurs[] = "Le nom est obligatoire.";
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreurs[] = "L'adresse e-mail est invalide.";
+    }
+
+    if (empty($dateSortie) || empty($dateRetour)) {
+        $erreurs[] = "Les deux dates sont obligatoires.";
+    } elseif ($dateRetour < $dateSortie) {
+        $erreurs[] = "La date de retour doit être après la date de sortie.";
+    }
+
+    if (empty($erreurs)) {
+        try {
+            $pdo->beginTransaction();
+
+            $stmt = $pdo->prepare(
+                "UPDATE equipements SET etat = 'Prêté'
+                 WHERE id = ? AND etat = 'Disponible'"
+            );
+
+            $stmt->execute([$equipement]);
+
+            if ($stmt->rowCount() != 1) {
+                throw new RuntimeException("Cet équipement n'est plus disponible.");
+            }
+
+            $stmt = $pdo->prepare(
+                "INSERT INTO prets (
+                    equipement_id, emprunteur, email,
+                    date_sortie, date_retour_prevue, remarques
+                ) VALUES (?, ?, ?, ?, ?, ?)"
+            );
+
+            $stmt->execute([
+                $equipement,
+                $nom,
+                $email,
+                $dateSortie,
+                $dateRetour,
+                $remarques
+            ]);
+
+            $pdo->commit();
+
+            header('Location: liste.php');
+            exit;
+
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+
+            $erreurs[] = $e instanceof RuntimeException
+                ? $e->getMessage()
+                : "Erreur lors de l'enregistrement du prêt.";
+        }
+    }
+}
+
 $equipements = $pdo->query(
     "SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference"
 )->fetchAll();
@@ -47,6 +122,16 @@ $equipementSelectionne = $_GET['equipement'] ?? '';
 
     <main class="container my-5">
         <h2>Nouveau prêt</h2>
+
+        <?php if (!empty($erreurs)): ?>
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    <?php foreach ($erreurs as $erreur): ?>
+                        <li><?= e($erreur) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
         <form action="#" method="post">
 
             <div class="mb-3">
