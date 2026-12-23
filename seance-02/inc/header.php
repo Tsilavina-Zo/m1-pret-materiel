@@ -8,6 +8,11 @@
 
     <title><?= e($titre) ?> | Prêt de matériel</title>
 
+    <script>
+        const themeEnregistre = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-bs-theme', themeEnregistre);
+    </script>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
 
@@ -16,7 +21,7 @@
 
 <body>
 
-    <header class="navbar navbar-expand-md bg-light px-3">
+    <header class="navbar navbar-expand-md px-3">
         <h1 class="navbar-brand">Prêt de matériel</h1>
 
         <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav-links">
@@ -42,5 +47,32 @@
                 </li>
 
             </ul>
+
+            <button id="themeToggle" class="btn btn-outline-secondary ms-md-3">
+                Mode sombre
+            </button>
         </nav>
     </header>
+
+    <script>
+        const boutonTheme = document.getElementById('themeToggle');
+
+        function actualiserBoutonTheme() {
+            const theme = document.documentElement.getAttribute('data-bs-theme');
+
+            boutonTheme.textContent =
+                theme === 'dark' ? 'Mode clair' : 'Mode sombre';
+        }
+
+        actualiserBoutonTheme();
+
+        boutonTheme.addEventListener('click', () => {
+            const themeActuel = document.documentElement.getAttribute('data-bs-theme');
+            const nouveauTheme = themeActuel === 'dark' ? 'light' : 'dark';
+
+            document.documentElement.setAttribute('data-bs-theme', nouveauTheme);
+            localStorage.setItem('theme', nouveauTheme);
+
+            actualiserBoutonTheme();
+        });
+    </script>

@@ -33,10 +33,6 @@ $pageActive = "liste";
 require __DIR__ . '/inc/header.php';
 ?>
 
-        <button id="themeToggle" class="btn btn-outline-secondary">
-            Mode sombre
-        </button>
-
     <main class="my-5">
         <a href="liste.php"> <button> <- Retour à la liste</button></a>
 
@@ -101,19 +97,5 @@ require __DIR__ . '/inc/header.php';
         <?php endif; ?>
 
     </main>
-
-    <script>
-        const bouton = document.getElementById("themeToggle");
-
-        bouton.addEventListener("click", () => {
-            const html = document.documentElement;
-            const theme = html.getAttribute("data-bs-theme");
-            const nouveauTheme = theme === "dark" ? "light" : "dark";
-
-            html.setAttribute("data-bs-theme", nouveauTheme);
-            bouton.textContent = nouveauTheme === "dark"
-                ? "Mode clair" : "Mode sombre";
-        });
-    </script>
 
 <?php require __DIR__ . '/inc/footer.php'; ?>
