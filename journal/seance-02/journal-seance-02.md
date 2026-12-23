@@ -34,8 +34,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 08:31| 1 | Initialisation de la base de données SQLite, connexion à la base et création des tables à partir de schema.sql  | Connection PDO ATTR_ERRMODE | Documentation dans php.net|
 | 09:47| 2 | Avoir les données  par une requête SQL, Pastille dynamic| Coder en php en utilisant `<?= ... ?>` et `<?php echo ... ?>` | Faire des petites exercices pour les différencié|
 | 10:20| 3 |Récupération des données POST, validation des champs, vérification de disponibilité, enregistrement du prêt, mise à jour de l'état de l'équipement, transaction SQL, redirection après succès. | Comprendre l'utilisation des requêtes SQL préparées avec PDO pour transmettre les valeurs du formulaire| Utiliser prepare() pour préparer la requête et execute() pour transmettre les valeurs avec un tableau associatif ou des paramètres ?|
-|11:54 | 4 | | | |
-| | 5 | | | |
+|11:54 | 4 |Affichage des détails et de l'historique, gestion des erreurs 404, sécurisation SQL, emprunt conditionnel, redirection après emprunt. | | |
+| 13:33| 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
 
