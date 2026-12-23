@@ -12,6 +12,11 @@ $stmt->execute([':id' => $id]);
 
 $equipement = $stmt->fetch();
 
+if (!$equipement) {
+    http_response_code(404);
+    exit("Erreur 404 : équipement introuvable.");
+}
+
 $sql = "SELECT * FROM prets
         WHERE equipement_id = :id
         ORDER BY date_sortie DESC";
