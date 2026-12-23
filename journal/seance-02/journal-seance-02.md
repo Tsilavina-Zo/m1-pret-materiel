@@ -8,7 +8,7 @@
 | **Durée réelle** | 7h10min|
 | **Dépôt public** | https://github.com/Tsilavina-Zo/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | f426e10267213d147098308b06175408942e1410|
 | **Système et version de PHP** | Windows 11 et PHP 8.5.14|
 
 ---
