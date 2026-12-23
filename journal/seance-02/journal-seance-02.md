@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 08:31| 1 | Initialisation de la base de données SQLite, connexion à la base et création des tables à partir de schema.sql  | Connection PDO ATTR_ERRMODE | Documentation dans php.net|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
