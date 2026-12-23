@@ -1,3 +1,4 @@
+
 <?php
 require __DIR__ . '/inc/db.php';
 
@@ -25,48 +26,19 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute([':id' => $id]);
 
 $prets = $stmt->fetchAll();
+
+$titre = "Détail de l'équipement";
+$pageActive = "liste";
+
+require __DIR__ . '/inc/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Équipements | Prêt de matériel</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-</head>
-
-<body>
-    <header class="navbar navbar-expand-md px-3">
-        <h1 class="navbar-brand">Prêt de matériel</h1>
-
-        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav-links">
-            ☰
-        </button>
-
-        <nav id="nav-links" class="collapse navbar-collapse">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">Accueil</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" href="liste.html">Équipements</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
-                </li>
-            </ul>
-        </nav>
         <button id="themeToggle" class="btn btn-outline-secondary">
             Mode sombre
         </button>
-    </header>
 
     <main class="my-5">
-        <a href="liste.html"> <button> <- Retour à la liste</button></a>
+        <a href="liste.php"> <button> <- Retour à la liste</button></a>
 
         <div class="container border border-2 m-5 p-4">
             <div class="row">
@@ -130,10 +102,6 @@ $prets = $stmt->fetchAll();
 
     </main>
 
-    <footer class="text-center text-muted border-top py-4">
-        <p class="mb-0">© 2026 ITUniversity</p>
-    </footer>
-
     <script>
         const bouton = document.getElementById("themeToggle");
 
@@ -147,6 +115,5 @@ $prets = $stmt->fetchAll();
                 ? "Mode clair" : "Mode sombre";
         });
     </script>
-</body>
 
-</html>
+<?php require __DIR__ . '/inc/footer.php'; ?>
