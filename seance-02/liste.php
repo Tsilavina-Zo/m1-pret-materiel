@@ -51,14 +51,52 @@
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($equipements as $eq): ?>
-                <tr>
-                    <td><?= e($eq['reference']) ?></td>
-                    <td><?= e($eq['designation']) ?></td>
-                    <td><?= e($eq['etat']) ?></td>
-                    <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
-                </tr>
-                <?php endforeach; ?>
+
+                <?php if (empty($equipements)) { ?>
+
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            Aucun équipement
+                        </td>
+                    </tr>
+
+                <?php } else { ?>
+
+                    <?php foreach ($equipements as $eq) { ?>
+
+                        <tr>
+                            <td><?= e($eq['reference']) ?></td>
+
+                            <td><?= e($eq['designation']) ?></td>
+
+                            <td>
+                                <?php
+                                if ($eq['etat'] == 'Disponible') {
+                                    echo '<span class="badge rounded-pill bg-success">Disponible</span>';
+                                }
+
+                                if ($eq['etat'] == 'Prêté') {
+                                    echo '<span class="badge rounded-pill bg-warning text-dark">Prêté</span>';
+                                }
+
+                                if ($eq['etat'] == 'En panne') {
+                                    echo '<span class="badge rounded-pill bg-danger">En panne</span>';
+                                }
+                                ?>
+                            </td>
+
+                            <td>
+                                <a class="btn btn-outline-primary btn-sm"
+                                href="detail.php?id=<?= (int) $eq['id'] ?>">
+                                    Voir
+                                </a>
+                            </td>
+                        </tr>
+
+                    <?php } ?>
+
+                <?php } ?>
+
             </tbody>
         </table>
     </main>
