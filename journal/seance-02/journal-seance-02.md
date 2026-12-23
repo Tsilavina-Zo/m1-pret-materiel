@@ -33,8 +33,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 08:31| 1 | Initialisation de la base de données SQLite, connexion à la base et création des tables à partir de schema.sql  | Connection PDO ATTR_ERRMODE | Documentation dans php.net|
 | 09:47| 2 | Avoir les données  par une requête SQL, Pastille dynamic| Coder en php en utilisant `<?= ... ?>` et `<?php echo ... ?>` | Faire des petites exercices pour les différencié|
-| 10:20| 3 | | | |
-| | 4 | | | |
+| 10:20| 3 |Récupération des données POST, validation des champs, vérification de disponibilité, enregistrement du prêt, mise à jour de l'état de l'équipement, transaction SQL, redirection après succès. | Comprendre l'utilisation des requêtes SQL préparées avec PDO pour transmettre les valeurs du formulaire| Utiliser prepare() pour préparer la requête et execute() pour transmettre les valeurs avec un tableau associatif ou des paramètres ?|
+|11:54 | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -54,7 +54,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Après un enregistrement, la redirection vers liste.php évite de soumettre à nouveau le formulaire avec F5 ; sans redirection, le prêt risque d'être enregistré plusieurs fois.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
