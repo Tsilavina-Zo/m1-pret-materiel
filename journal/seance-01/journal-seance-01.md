@@ -8,7 +8,7 @@
 | **Durée réelle** |3h30min |
 | **Dépôt public** | https://github.com/Tsilavina-Zo/m1-pret-materiel|
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 86675ad6431c9943022d7434900f60bca87e76eb|
 
 ---
 
