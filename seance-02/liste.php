@@ -6,10 +6,16 @@ $pdo = connecter();
 $q = $_GET['q'] ?? '';
 
 $sql = "SELECT * FROM equipements
-        WHERE designation = '$q'
+        WHERE designation = :q
         ORDER BY reference";
 
-$equipements = $pdo->query($sql)->fetchAll();
+$stmt = $pdo->prepare($sql);
+
+$stmt->execute([
+    ':q' => $q
+]);
+
+$equipements = $stmt->fetchAll();
 
 $titre = "Équipements";
 $pageActive = "liste";
