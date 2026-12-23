@@ -58,7 +58,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse : 14 lignes identiques
+> Réponse : 14 lignes identiques. Include affiche un avertissement et continue, tandis que require arrête le script si le fichier est introuvable. Le partage de variables est fragile car une variable absente, mal nommée ou modifiée peut provoquer des erreurs.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
