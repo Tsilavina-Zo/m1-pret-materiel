@@ -6,6 +6,8 @@ $pdo = connecter();
 $equipements = $pdo->query(
     "SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference"
 )->fetchAll();
+
+$equipementSelectionne = $_GET['equipement'] ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -62,7 +64,10 @@ $equipements = $pdo->query(
                 <select class="form-select" id="equipement" name="equipement">
                     <?php foreach ($equipements as $eq): ?>
 
-                        <option value="<?= (int) $eq['id'] ?>">
+                        <option 
+                            value="<?= (int) $eq['id'] ?>"
+                            <?= $equipementSelectionne == $eq['id'] ? 'selected' : '' ?>
+                        >
                             <?= e($eq['reference']) ?> - <?= e($eq['designation']) ?>
                         </option>
 
