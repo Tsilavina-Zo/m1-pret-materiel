@@ -1,42 +1,8 @@
 <?php
-require __DIR__ . '/inc/db.php';
+  header('Content-Type: text/plain; charset=UTF-8');
 
-$pdo = connecter();
-
-$sql = "SELECT etat, COUNT(*) AS total
-        FROM equipements
-        GROUP BY etat";
-
-$stats = $pdo->query($sql)->fetchAll(PDO::FETCH_KEY_PAIR);
-
-$titre = "Tableau de bord";
-$pageActive = "accueil";
-
-require __DIR__ . '/inc/header.php';
+  echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";
+  echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";
+  echo 'Chemin   : ' . parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) . "\n";
+  echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";
 ?>
-
-<main class="container my-5">
-
-    <h2>Tableau de bord</h2>
-
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Etat</th>
-                <th>Count</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <?php foreach ($stats as $etat => $total): ?>
-                <tr>
-                    <td><?= e($etat) ?></td>
-                    <td><?= (int) $total ?></td>
-                </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-
-</main>
-
-<?php require __DIR__ . '/inc/footer.php'; ?>

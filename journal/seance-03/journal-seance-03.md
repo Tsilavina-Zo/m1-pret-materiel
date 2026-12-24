@@ -35,7 +35,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 7:57| 1 | | | |
+| 7:57| 1 | Création de public/index.php, démarrage du serveur PHP local, test de différentes URL, observation des requêtes HTTP et manipulation des variables $_SERVER et de parse_url()| | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
