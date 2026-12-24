@@ -207,7 +207,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 - [✅ ] `php init.php` recrée la base sans erreur
 - [✅ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [ ✅] Journal placé dans `journal/seance-02/` du dépôt public
+- [✅ ] Captures dans `journal/seance-02/captures/`
+- [ ✅] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [ ✅] Tag `seance-02` créé et poussé
