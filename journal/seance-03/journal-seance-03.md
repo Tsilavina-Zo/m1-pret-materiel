@@ -128,10 +128,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B - message de confirmation
+- **Démarche suivie** :Utilisation des sessions PHP, création des fonctions flash() et afficher_flash(), affichage après ou un retour réussi
+- **Résultat** (captures dans `journal/seance-03/captures/`) : Messages de confirmation affichés une seule fois après chaque opération
+- **Limites constatées** : Compréhension difficile du fonctionnement de session_start() et des sessions PHP
 
 ---
 
