@@ -65,14 +65,123 @@ function action_detail(int $id): void
 }
 
 
+
 function action_formulaire(): void
 {
-    echo 'action_formulaire';
+    require_once __DIR__ . '/db.php';
+
+    $pdo = connecter();
+
+    $equipements = $pdo->query(
+        "SELECT * FROM equipements
+         WHERE etat = 'Disponible'
+         ORDER BY reference"
+    )->fetchAll();
+
+    $equipementSelectionne = $_GET['equipement'] ?? '';
+
+    vue('formulaire', [
+        'equipements' => $equipements,
+        'equipementSelectionne' => $equipementSelectionne,
+        'erreurs' => [],
+        'nom' => '',
+        'email' => '',
+        'dateSortie' => '',
+        'dateRetour' => '',
+        'remarques' => ''
+    ], 'Nouveau prêt');
 }
 
 function action_enregistrer(): void
 {
-    echo 'action_enregistrer';
+    require_once __DIR__ . '/db.php';
+
+    $pdo = connecter();
+
+    $erreurs = [];
+
+    $nom = $_POST['name'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $equipement = $_POST['equipement'] ?? '';
+    $dateSortie = $_POST['date_sortie'] ?? '';
+    $dateRetour = $_POST['date_retour'] ?? '';
+    $remarques = $_POST['remarques'] ?? '';
+
+    if (empty(trim($nom))) {
+        $erreurs[] = "Le nom est obligatoire.";
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreurs[] = "L'adresse e-mail est invalide.";
+    }
+
+    if (empty($dateSortie) || empty($dateRetour)) {
+        $erreurs[] = "Les deux dates sont obligatoires.";
+    } elseif ($dateRetour < $dateSortie) {
+        $erreurs[] = "La date de retour doit être après la date de sortie.";
+    }
+
+    if (empty($erreurs)) {
+        try {
+            $pdo->beginTransaction();
+
+            $stmt = $pdo->prepare(
+                "UPDATE equipements SET etat = 'Prêté'
+                 WHERE id = ? AND etat = 'Disponible'"
+            );
+
+            $stmt->execute([$equipement]);
+
+            if ($stmt->rowCount() != 1) {
+                throw new RuntimeException(
+                    "Cet équipement n'est plus disponible."
+                );
+            }
+
+            $stmt = $pdo->prepare(
+                "INSERT INTO prets (
+                    equipement_id, emprunteur, email,
+                    date_sortie, date_retour_prevue, remarques
+                ) VALUES (?, ?, ?, ?, ?, ?)"
+            );
+
+            $stmt->execute([
+                $equipement,
+                $nom,
+                $email,
+                $dateSortie,
+                $dateRetour,
+                $remarques
+            ]);
+
+            $pdo->commit();
+
+            rediriger('/equipements/' . (int) $equipement);
+
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+
+            $erreurs[] = $e instanceof RuntimeException
+                ? $e->getMessage()
+                : "Erreur lors de l'enregistrement du prêt.";
+        }
+    }
+
+    $equipements = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference"
+    )->fetchAll();
+
+    vue('formulaire', [
+        'equipements' => $equipements,
+        'equipementSelectionne' => $equipement,
+        'erreurs' => $erreurs,
+        'nom' => $nom,
+        'email' => $email,
+        'dateSortie' => $dateSortie,
+        'dateRetour' => $dateRetour,
+        'remarques' => $remarques
+    ], 'Nouveau prêt');
 }
 
 function action_retour(int $id): void
