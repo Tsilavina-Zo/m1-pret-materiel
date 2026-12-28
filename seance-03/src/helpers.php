@@ -32,3 +32,7 @@ function classe_etat(string $etat): string
     
     return 'bg-secondary';
 }
+function url(string $chemin = '/'): string
+{
+    return $chemin;
+}
