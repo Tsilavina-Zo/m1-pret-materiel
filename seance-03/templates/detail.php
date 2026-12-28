@@ -54,6 +54,17 @@
                             (Retourné le <?= e($pret['date_retour_effective']) ?>)
                         <?php else: ?>
                             (Pas encore retourné)
+
+                            <form
+                                action="<?= e(url('/prets/' . (int) $pret['id'] . '/retour')) ?>"
+                                method="POST"
+                                class="d-inline"
+                            >
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Confirmer le retour
+                                </button>
+                            </form>
+
                         <?php endif; ?>
                     </li>
                 <?php endforeach; ?>

@@ -186,5 +186,64 @@ function action_enregistrer(): void
 
 function action_retour(int $id): void
 {
-    echo 'action_retour : ' . $id;
+    require_once __DIR__ . '/db.php';
+
+    $pdo = connecter();
+
+    try {
+        $pdo->beginTransaction();
+
+        $stmt = $pdo->prepare(
+            "SELECT equipement_id FROM prets
+             WHERE id = ? AND date_retour_effective IS NULL"
+        );
+
+        $stmt->execute([$id]);
+
+        $pret = $stmt->fetch();
+
+        if (!$pret) {
+            throw new RuntimeException(
+                "Prêt introuvable ou déjà retourné."
+            );
+        }
+
+        $stmt = $pdo->prepare(
+            "UPDATE prets
+             SET date_retour_effective = :date
+             WHERE id = :id"
+        );
+
+        $stmt->execute([
+            ':date' => date('Y-m-d'),
+            ':id' => $id
+        ]);
+
+        $stmt = $pdo->prepare(
+            "UPDATE equipements
+             SET etat = 'Disponible'
+             WHERE id = :id"
+        );
+
+        $stmt->execute([
+            ':id' => $pret['equipement_id']
+        ]);
+
+        $pdo->commit();
+
+        rediriger('/equipements/' . (int) $pret['equipement_id']);
+
+    } catch (Throwable $e) {
+
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        erreur(
+            400,
+            $e instanceof RuntimeException
+                ? $e->getMessage()
+                : "Erreur lors du retour de l'équipement."
+        );
+    }
 }
