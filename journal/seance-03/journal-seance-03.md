@@ -39,8 +39,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |8:49 | 2 | Définition des routes, création du routeur, gestion des erreurs HTTP 404/405, création des actions provisoires et tests des URL|Fonction `erreur()` non définie, provoquant une erreur fatale lors des tests des routes inconnues | Implémenter la fonction erreur() dans helpers.php |
 |9:50 | 3 | Migration des pages, création du routeur, séparation actions/templates, gestion des erreurs, validations et redirections| | |
 | 13:12| 4 | test de route| le retour ne se comporte pas comme ce que l'on attendait| modification de router.php|
-| 13:23| 5 | | | |
-| | 6 | | | |
+| 13:23| 5 | Exposition de la base SQLite, tests d'accès aux fichiers, restauration de l'architecture sécurisée.| | |
+|13:45 | 6 | | | |
 
 ### Questions posées par le TP
 
@@ -59,7 +59,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Les fichiers de configuration, les mots de passe et les bases de données doivent être placés en dehors du dossier public/ afin d'empêcher leur accès direct depuis le navigateur et de protéger les données sensibles
 
 ---
 
