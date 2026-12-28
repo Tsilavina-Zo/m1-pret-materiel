@@ -16,3 +16,19 @@ function erreur(int $code, string $message): void
 
     echo $code . ' - ' . $message;
 }
+function classe_etat(string $etat): string
+{
+    if ($etat === 'Disponible') {
+        return 'bg-success';
+    }
+
+    if ($etat === 'Prêté') {
+        return 'bg-warning';
+    }
+
+    if ($etat === 'En panne') {
+        return 'bg-danger';
+    }
+    
+    return 'bg-secondary';
+}
