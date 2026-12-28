@@ -14,7 +14,10 @@ function erreur(int $code, string $message): void
 {
     http_response_code($code);
 
-    echo $code . ' - ' . $message;
+    vue('erreur', [
+        'code' => $code,
+        'message' => $message
+    ], 'Erreur ' . $code);
 }
 function classe_etat(string $etat): string
 {
