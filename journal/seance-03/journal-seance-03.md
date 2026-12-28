@@ -94,13 +94,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 - niveau2
+- **Essai seul avant le prompt (durée, résultat)** :20min, tentative de créations du layout
+- **Prompt envoyé** : comment intéger le contenu de différernts pages dans une mise en page commune avec layout.php en utilisant ob_start et ob_get_clean
+- **Réponse retenue (résumé)** :Création d'un layout commun regroupant le header, la navigation, le contenu dynamique et le footer, avec une fonction `vue()` pour afficher les pages
+- **Réponse rejetée ou modifiée, avec la raison** :Suppression des anciens fichiers séparés `header.php` et `footer.php`, car leurs contenus sont désormais intégrés dans `layout.php`
+- **Vérification effectuée (documentation, test, relecture du code)** : Relecture du code et préparation d'un test temporaire pour vérifier l'affichage du layout
+- **Apprentissage (une phrase, avec vos mots)** :J'ai compris comment centraliser les éléments communs des pages dans `layout.php` et y intégrer dynamiquement le contenu de chaque page
 
 ### Échange n° 2
 

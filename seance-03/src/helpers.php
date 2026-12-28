@@ -36,7 +36,26 @@ function url(string $chemin = '/'): string
 {
     return $chemin;
 }
-function vue(){}
+
+function vue(string $gabarit, array $donnees = [], string $titre = ''): void
+{
+    extract($donnees, EXTR_SKIP);
+
+    ob_start();
+
+    require __DIR__ . '/../templates/' . $gabarit . '.php';
+
+    $contenu = ob_get_clean();
+
+    $pageActive = match (chemin_courant()) {
+        '/' => 'accueil',
+        '/equipements' => 'liste',
+        '/prets/nouveau' => 'formulaire',
+        default => ''
+    };
+
+    require __DIR__ . '/../templates/layout.php';
+}
 
 function rediriger(string $chemin): void
 {
