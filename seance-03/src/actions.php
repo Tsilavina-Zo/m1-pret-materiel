@@ -7,7 +7,28 @@ function action_accueil(): void
 
 function action_liste(): void
 {
-    echo 'action_liste';
+    require_once __DIR__ . '/db.php';
+
+    $pdo = connecter();
+
+    $q = $_GET['q'] ?? '';
+
+    $sql = "SELECT * FROM equipements
+            WHERE designation = :q
+            ORDER BY reference";
+
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->execute([
+        ':q' => $q
+    ]);
+
+    $equipements = $stmt->fetchAll();
+
+    vue('liste', [
+        'equipements' => $equipements,
+        'q' => $q
+    ], 'Équipements');
 }
 
 function action_detail(int $id): void

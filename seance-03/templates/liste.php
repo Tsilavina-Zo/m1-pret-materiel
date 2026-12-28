@@ -1,30 +1,4 @@
-<?php
-require __DIR__ . '/inc/db.php';
-
-$pdo = connecter();
-
-$q = $_GET['q'] ?? '';
-
-$sql = "SELECT * FROM equipements
-        WHERE designation = :q
-        ORDER BY reference";
-
-$stmt = $pdo->prepare($sql);
-
-$stmt->execute([
-    ':q' => $q
-]);
-
-$equipements = $stmt->fetchAll();
-
-$titre = "Équipements";
-$pageActive = "liste";
-
-require __DIR__ . '/inc/header.php';
-?>
-
-<main class="container my-5">
-    <form method="GET" action="liste.php" class="mb-4">
+    <form method="GET" action="<?= e(url('/equipements')) ?>" class="mb-4">
         <div class="input-group">
             <input
                 type="text"
@@ -50,7 +24,7 @@ require __DIR__ . '/inc/header.php';
         </thead>
         <tbody>
 
-            <?php if (empty($equipements)) { ?>
+            <?php if (empty($equipements)) : ?>
 
                 <tr>
                     <td colspan="4" class="text-center">
@@ -58,40 +32,29 @@ require __DIR__ . '/inc/header.php';
                     </td>
                  </tr>
 
-            <?php } else { ?>
+            <?php  else : ?>
 
-                <?php foreach ($equipements as $eq) { ?>
+                <?php foreach ($equipements as $eq) : ?>
 
                     <tr>
                         <td><?= e($eq['reference']) ?></td>
                         <td><?= e($eq['designation']) ?></td>
                         <td>
-                            <?php
-                            if ($eq['etat'] == 'Disponible') {
-                                echo '<span class="badge rounded-pill bg-success">Disponible</span>';
-                            }
-                            if ($eq['etat'] == 'Prêté') {
-                                echo '<span class="badge rounded-pill bg-warning text-dark">Prêté</span>';
-                            }
-                            if ($eq['etat'] == 'En panne') {
-                                echo '<span class="badge rounded-pill bg-danger">En panne</span>';
-                            }
-                            ?>
+                            <span class="badge rounded-pill <?= e(classe_etat($eq['etat'])) ?>">
+                                <?= e($eq['etat']) ?>
+                            </span>
                         </td>
                         <td>
                             <a class="btn btn-outline-primary btn-sm"
-                            href="detail.php?id=<?= (int) $eq['id'] ?>">
+                            href="<?= e(url('/equipements/' . (int) $eq['id'])) ?>">
                                 Voir
                             </a>
                         </td>
                     </tr>
 
-                <?php } ?>
+                <?php endforeach; ?>
 
-            <?php } ?>
+            <?php endif; ?>
 
         </tbody>
     </table>
-</main>
-
-<?php require __DIR__ . '/inc/footer.php'; ?>
