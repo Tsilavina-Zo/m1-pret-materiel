@@ -38,8 +38,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 7:57| 1 | Création de public/index.php, démarrage du serveur PHP local, test de différentes URL, observation des requêtes HTTP et manipulation des variables $_SERVER et de parse_url()| | |
 |8:49 | 2 | Définition des routes, création du routeur, gestion des erreurs HTTP 404/405, création des actions provisoires et tests des URL|Fonction `erreur()` non définie, provoquant une erreur fatale lors des tests des routes inconnues | Implémenter la fonction erreur() dans helpers.php |
 |9:50 | 3 | Migration des pages, création du routeur, séparation actions/templates, gestion des erreurs, validations et redirections| | |
-| | 4 | | | |
-| | 5 | | | |
+| 13:12| 4 | test de route| le retour ne se comporte pas comme ce que l'on attendait| modification de router.php|
+| 13:23| 5 | | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -67,15 +67,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200| OUi|
+| `GET /equipements/` |200 | OUi|
+| `GET /equipements/3?q=x` |200| OUi|
+| `GET /equipements/999` | 404| OUi|
+| `GET /equipements/abc` | 404| OUi|
+| `POST /equipements` | 405| OUi|
+| `GET /prets/3/retour` | 405| OUi|
+| `POST /prets/3/retour` (prêt déjà rendu) | 400|OUi |
+| `GET /index.php` | 404| OUi|
 
 ---
 
