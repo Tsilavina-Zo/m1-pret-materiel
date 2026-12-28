@@ -55,6 +55,7 @@
     </header>
 
     <main class="container py-4">
+        <?php afficher_flash(); ?>
         <?= $contenu ?>
     </main>
 

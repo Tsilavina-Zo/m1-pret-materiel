@@ -156,6 +156,7 @@ function action_enregistrer(): void
 
             $pdo->commit();
 
+            flash('Prêt enregistré avec succès !');
             rediriger('/equipements/' . (int) $equipement);
 
         } catch (Throwable $e) {
@@ -231,6 +232,7 @@ function action_retour(int $id): void
 
         $pdo->commit();
 
+        flash('Retour effectué avec succès !');
         rediriger('/equipements/' . (int) $pret['equipement_id']);
 
     } catch (Throwable $e) {
