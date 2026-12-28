@@ -36,3 +36,10 @@ function url(string $chemin = '/'): string
 {
     return $chemin;
 }
+function vue(){}
+
+function rediriger(string $chemin): void
+{
+    header('Location: ' . url($chemin));
+    exit;
+}
