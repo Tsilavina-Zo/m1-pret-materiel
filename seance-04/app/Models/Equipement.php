@@ -50,4 +50,15 @@ class Equipement
         $stmt->execute([':id' => $id]);
         return $stmt->fetchColumn() > 0;
     }
+
+    public static function decompte(): array
+    {
+        $stmt = Database::connexion()->query(
+            'SELECT etat, COUNT(*) AS nombre
+            FROM equipements
+            GROUP BY etat'
+        );
+
+        return $stmt->fetchAll();
+    }
 }
