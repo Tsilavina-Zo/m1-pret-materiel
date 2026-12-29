@@ -11,11 +11,28 @@ class Controller
         $this->requete = $requete;
     }
 
-    protected function vue(string $nom, array $donnees = []): void
+    protected function vue(string $nom, array $donnees = [], string $titre = ''): void
     {
-        extract($donnees);
+        extract($donnees, EXTR_SKIP);
+
+        $titre = $titre ?: 'Accueil';
+
+        $chemin = $this->requete->chemin;
+
+        $pageActive = match ($chemin) {
+            '/' => 'accueil',
+            '/equipements' => 'liste',
+            '/prets/nouveau' => 'formulaire',
+            default => ''
+        };
+
+        ob_start();
 
         require RACINE . '/app/Views/' . $nom . '.php';
+
+        $contenu = ob_get_clean();
+
+        require RACINE . '/app/Views/layout.php';
     }
 
     protected function rediriger(string $chemin): void
