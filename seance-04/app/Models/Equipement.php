@@ -41,4 +41,13 @@ class Equipement
         );
         return $stmt->fetchAll();
     }
+
+    public static function estDisponible(int $id): bool
+    {
+        $stmt = Database::connexion()->prepare(
+            "SELECT * FROM equipements WHERE id = :id AND etat = 'disponible'"
+        );
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetchColumn() > 0;
+    }
 }
