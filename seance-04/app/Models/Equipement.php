@@ -11,4 +11,26 @@ class Equipement
         $stmt->execute([':id' => $id]);
         return $stmt->fetch();
     }
+    
+    public static function tous(string $recherche = ''): array
+    {
+        if ($recherche == '') {
+            $stmt = Database::connexion()->query(
+                'SELECT * FROM equipements ORDER BY reference'
+            );
+        } else {
+            $stmt = Database::connexion()->prepare(
+                'SELECT * FROM equipements
+                WHERE reference LIKE :recherche
+                OR designation LIKE :recherche
+                ORDER BY reference'
+            );
+
+            $stmt->execute([
+                ':recherche' => "%$recherche%"
+            ]);
+        }
+
+        return $stmt->fetchAll();
+    }
 }
