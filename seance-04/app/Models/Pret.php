@@ -53,4 +53,57 @@ class Pret{
         return $erreurs;
     }
 
+    public static function enregistrer(array $valeurs): void
+    {
+        $pdo = Database::connexion();
+
+        try {
+            $pdo->beginTransaction();
+
+            $stmt = $pdo->prepare(
+                'INSERT INTO prets (
+                    equipement_id,
+                    emprunteur,
+                    email,
+                    date_sortie,
+                    date_retour_prevue,
+                    remarques
+                ) VALUES (
+                    :equipement_id,
+                    :emprunteur,
+                    :email,
+                    :date_sortie,
+                    :date_retour_prevue,
+                    :remarques
+                )'
+            );
+
+            $stmt->execute([
+                ':equipement_id' => $valeurs['equipement_id'],
+                ':emprunteur' => $valeurs['emprunteur'],
+                ':email' => $valeurs['email'],
+                ':date_sortie' => $valeurs['date_sortie'],
+                ':date_retour_prevue' => $valeurs['date_retour_prevue'],
+                ':remarques' => $valeurs['remarques'] ?? null
+            ]);
+
+            $stmt = $pdo->prepare(
+                "UPDATE equipements SET etat = 'Prêté' WHERE id = :id"
+            );
+
+            $stmt->execute([
+                ':id' => $valeurs['equipement_id']
+            ]);
+
+            $pdo->commit();
+
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+
+            throw $e;
+        }
+    }
+
 }
