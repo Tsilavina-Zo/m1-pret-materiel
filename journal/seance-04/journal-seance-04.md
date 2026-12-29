@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/Tsilavina-Zo/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** |b27ecec941359349083cfb38cb05dfdcba027de1 |
 | **Système et version de PHP** | Windows11 et PHP 8.5.14 |
 
 ---
@@ -38,7 +38,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |9:36 | 3 |Mise en place du routage, migration des vues, créations des controleurs, gestion de pret et des retours | | |
 | 14:17| 4 |Tests automatisés des modèles, validation des prêts, vérification des équipements et nettoyage de la base temporaire | | |
 | 14:57| 5 | Modification de la règle des 14 jours, ajout de tests automatisés, audit des dépendances, vérification des routes HTTP| | |
-| | 6 | | | |
+|16:00 | 6 | Défi C| | |
 
 ### Questions posées par le TP
 
@@ -70,8 +70,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|
 | Nombre de vérifications écrites et nombre réussies | 13 vérifications, 13 réussies|Oui |
 | `grep -rn "Database" app/Controllers app/Views` | Aucune|Oui |
-| `grep -rnE "echo|<html|<div" app/Models` |Aucune | Oui|
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` |Aucune | Oui|
+| `grep -rnE "echo\|<html\|<div" app/Models` |Aucune | Oui|
+| `grep -rnE "\$_GET\|\$_POST" app/Models app/Views` |Aucune | Oui|
 | Routes de la séance 3 conservées (codes 200, 404, 405, 302) | Ouui|Oui |
 
 ---
@@ -125,9 +125,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 7. Défi de niveau 3 (si réalisé)
 
 - **Défi choisi** (A, B, C ou D) : C
-- **Démarche suivie** :
+- **Démarche suivie** : Ajout d'une méthode json() dans le contrôleur de base, création d'une méthode API dans EquipementController, puis ajout de la route /api/equipements
 - **Résultat** (captures dans `journal/seance-04/captures/`) : ![alt text](captures/json.png)
-- **Limites constatées** :
+- **Limites constatées** : L'API permet uniquement de consulter la liste des équipements. Elle ne permet pas encore d'ajouter, de modifier ou de supprimer des équipements
 
 ---
 
@@ -135,60 +135,62 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Model sert à éffectuer les requêtes sql, vue pour le coté visuel des utilisateur et controleur sert à recevoir les requêtes, appeler le modèle et transmettre les données à la
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> Le contrôleur appelle les modèles pour récupérer ou modifier les données, puis transmet les résultats aux vues pour l'affichage  
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur automatique évite de répéter le chemin de chaque fichier en chargeant automatiquement la classe correspondante
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> c'est pour vérifier ce que fait le modèle
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> - une méthode `static` appelle directement avec le nom de la classe
+> - une méthode d'instance nécessite de créer un objet pour l'utiliser
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> - Limité en fonctionnalités
+> - Il faut gérer soi même la sécurité et toutes les erreurs
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : MVC avec php
+- **Une notion encore floue** : le fonctionnement de autoload
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : tous ce qui est autoload
+- **Part du travail assistée par l'IA** (estimation en %) : 25%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
+  1. Le routage des URL
+  2. Chargment automatique des classes
+  3. gestion des requete http
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ✅ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ✅ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ✅ |
+| Écrire un test automatisé simple | ☐ | ☐ | ✅ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ✅ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [ ✅] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [✅ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [✅ ] Numéro ETU renseigné en tête de journal
+- [ ✅] Journal placé dans `journal/seance-04/` du dépôt public
+- [ ✅] Captures dans `journal/seance-04/captures/`
+- [ ✅] Sources placées dans `seance-04/`, commits poussés
+- [ ✅] Tag `seance-04` créé et poussé
