@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use App\Models\Equipement;
 
 class Pret{
 
@@ -27,6 +28,13 @@ class Pret{
 
         if (empty($valeurs['equipement_id'])) {
             $erreurs[] = "Veuillez sélectionner un équipement.";
+        }
+
+        if (
+            !empty($valeurs['equipement_id']) &&
+            !Equipement::estDisponible((int) $valeurs['equipement_id'])
+        ) {
+            $erreurs[] = "Cet équipement n'est pas disponible.";
         }
 
         if (empty(trim($valeurs['emprunteur'] ?? ''))) {

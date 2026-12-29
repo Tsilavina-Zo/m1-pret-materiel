@@ -45,7 +45,7 @@ class Equipement
     public static function estDisponible(int $id): bool
     {
         $stmt = Database::connexion()->prepare(
-            "SELECT * FROM equipements WHERE id = :id AND etat = 'disponible'"
+            "SELECT COUNT(*) FROM equipements WHERE id = :id AND etat = 'Disponible'"
         );
         $stmt->execute([':id' => $id]);
         return $stmt->fetchColumn() > 0;
