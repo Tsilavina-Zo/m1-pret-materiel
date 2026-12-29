@@ -11,7 +11,7 @@ class Equipement
         $stmt->execute([':id' => $id]);
         return $stmt->fetch();
     }
-    
+
     public static function tous(string $recherche = ''): array
     {
         if ($recherche == '') {
@@ -31,6 +31,14 @@ class Equipement
             ]);
         }
 
+        return $stmt->fetchAll();
+    }
+
+    public static function disponible(): array
+    {
+        $stmt = Database::connexion()->query(
+            "SELECT * FROM equipements WHERE etat = 'disponible'"
+        );
         return $stmt->fetchAll();
     }
 }
