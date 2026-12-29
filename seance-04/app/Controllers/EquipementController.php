@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Models\Equipement;
+use App\Models\Pret;
 
 class EquipementController extends Controller
 {
@@ -28,8 +29,11 @@ class EquipementController extends Controller
             return;
         }
 
+        $prets = Pret::deEquipement($id);
+
         $this->vue('detail', [
-            'equipement' => $equipement
+            'equipement' => $equipement,
+            'prets' => $prets
         ]);
     }
 }

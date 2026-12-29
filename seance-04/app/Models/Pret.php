@@ -6,17 +6,19 @@ use App\Core\Database;
 
 class Pret{
 
-    public static function deEquipement(int $id): array|false
+    public static function deEquipement(int $id): array
     {
         $stmt = Database::connexion()->prepare(
-            'SELECT * FROM equipements WHERE id = :id'
+            'SELECT * FROM prets
+            WHERE equipement_id = :id
+            ORDER BY date_sortie DESC'
         );
 
         $stmt->execute([
             ':id' => $id
         ]);
 
-        return $stmt->fetch();
+        return $stmt->fetchAll();
     }
 
     public static function valider(array $valeurs): array
@@ -94,6 +96,47 @@ class Pret{
             $stmt->execute([
                 ':id' => $valeurs['equipement_id']
             ]);
+
+            $pdo->commit();
+
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+
+            throw $e;
+        }
+    }
+
+    public static function rendre(int $id): void
+    {
+        $pdo = Database::connexion();
+
+        try {
+            $pdo->beginTransaction();
+
+            $stmt = $pdo->prepare(
+                'UPDATE prets
+                SET date_retour_effective = :date
+                WHERE id = :id'
+            );
+
+            $stmt->execute([
+                ':date' => date('Y-m-d'),
+                ':id' => $id
+            ]);
+
+            $stmt = $pdo->prepare(
+                "UPDATE equipements
+                SET etat = 'Disponible'
+                WHERE id = (
+                    SELECT equipement_id
+                    FROM prets
+                    WHERE id = :id
+                )"
+            );
+
+            $stmt->execute([':id' => $id]);
 
             $pdo->commit();
 
