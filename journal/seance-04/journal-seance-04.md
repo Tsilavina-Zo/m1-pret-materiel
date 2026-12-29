@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 |8:10 | 1 | connection database créée, et création de quelque fonctions dans le modéle equipement| | |
 | 9:01| 2 |chargement et test du fichier autoload et  | Fonctionnement de autoload| Lire une documentation dans php |
-| | 3 | | | |
+|9:36 | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
