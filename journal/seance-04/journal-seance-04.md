@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 9:01| 2 |chargement et test du fichier autoload et  | Fonctionnement de autoload| Lire une documentation dans php |
 |9:36 | 3 |Mise en place du routage, migration des vues, créations des controleurs, gestion de pret et des retours | | |
 | 14:17| 4 |Tests automatisés des modèles, validation des prêts, vérification des équipements et nettoyage de la base temporaire | | |
-| 14:57| 5 | | | |
+| 14:57| 5 | Modification de la règle des 14 jours, ajout de tests automatisés, audit des dépendances, vérification des routes HTTP| | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -60,7 +60,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : 2 fichiers : tests/modeles.php et Models/Pret.php. Cette organisation est plus simple et plus facile à maintenir par rapport à la séance2
 
 ---
 
@@ -68,19 +68,19 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 13 vérifications, 13 réussies|Oui |
+| `grep -rn "Database" app/Controllers app/Views` | Aucune|Oui |
+| `grep -rnE "echo|<html|<div" app/Models` |Aucune | Oui|
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` |Aucune | Oui|
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | Ouui|Oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : 2 fichiers modifiées
 - **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Conclusion sur la séparation des responsabilités** : facile à maintenir
 
 ---
 
