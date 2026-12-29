@@ -124,9 +124,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : C
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
+- **Résultat** (captures dans `journal/seance-04/captures/`) : ![alt text](captures/json.png)
 - **Limites constatées** :
 
 ---

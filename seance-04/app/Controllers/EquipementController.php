@@ -20,6 +20,13 @@ class EquipementController extends Controller
         ]);
     }
 
+    public function api(): void
+    {
+        $equipements = Equipement::tous();
+
+        $this->json($equipements);
+    }
+
     public function detail(int $id): void
     {
         $equipement = Equipement::trouver($id);
