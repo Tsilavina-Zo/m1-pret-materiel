@@ -153,6 +153,7 @@ verifier(
     'Rendre un équipement et le rendre disponible'
 );
 
+// TEST 11 : vérifier que la date de retour effective est enregistrée
 $stmt = $pdo->prepare(
     'SELECT date_retour_effective FROM prets WHERE id = :id'
 );
@@ -164,6 +165,33 @@ verifier(
     !empty($dateRetour),
     'Enregistrer la date de retour effective'
 );
+
+// TEST 12 : accepter un prêt de 14 jours
+$valeurs = [
+    'equipement_id' => 1,
+    'emprunteur' => 'Jean',
+    'email' => 'jean@example.com',
+    'date_sortie' => '2026-12-01',
+    'date_retour_prevue' => '2026-12-15'
+];
+
+$erreurs = Pret::valider($valeurs);
+
+verifier(
+    empty($erreurs),
+    'Accepter un prêt de 14 jours'
+);
+
+// TEST 13 : refuser un prêt de plus de 14 jours
+$valeurs['date_retour_prevue'] = '2026-12-16';
+
+$erreurs = Pret::valider($valeurs);
+
+verifier(
+    !empty($erreurs),
+    'Refuser un prêt de plus de 14 jours'
+);
+
 
 // NETTOYAGE DE LA BASE TEMPORAIRE
 $stmt = null;

@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 9:01| 2 |chargement et test du fichier autoload et  | Fonctionnement de autoload| Lire une documentation dans php |
 |9:36 | 3 |Mise en place du routage, migration des vues, créations des controleurs, gestion de pret et des retours | | |
 | 14:17| 4 |Tests automatisés des modèles, validation des prêts, vérification des équipements et nettoyage de la base temporaire | | |
-| | 5 | | | |
+| 14:57| 5 | | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
