@@ -10,9 +10,9 @@ class PretController extends Controller
 {
     public function formulaire(): void
     {
-        $equipements = Equipement::disponibles();
+        $equipements = Equipement::disponible();
 
-        $this->vue('prets/formulaire', [
+        $this->vue('formulaire', [
             'equipements' => $equipements
         ]);
     }
@@ -31,9 +31,9 @@ class PretController extends Controller
         $erreurs = Pret::valider($valeurs);
 
         if (!empty($erreurs)) {
-            $equipements = Equipement::disponibles();
+            $equipements = Equipement::disponible();
 
-            $this->vue('prets/formulaire', [
+            $this->vue('formulaire', [
                 'equipements' => $equipements,
                 'erreurs' => $erreurs,
                 'valeurs' => $valeurs

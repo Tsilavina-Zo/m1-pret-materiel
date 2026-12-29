@@ -37,7 +37,7 @@ class Equipement
     public static function disponible(): array
     {
         $stmt = Database::connexion()->query(
-            "SELECT * FROM equipements WHERE etat = 'disponible'"
+            "SELECT * FROM equipements WHERE etat = 'Disponible'"
         );
         return $stmt->fetchAll();
     }

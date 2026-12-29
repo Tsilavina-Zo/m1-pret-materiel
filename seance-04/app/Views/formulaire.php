@@ -1,3 +1,14 @@
+<?php
+$valeurs = $valeurs ?? [];
+
+$email = $valeurs['email'] ?? '';
+$nom = $valeurs['emprunteur'] ?? '';
+$remarques = $valeurs['remarques'] ?? '';
+$equipementSelectionne = $valeurs['equipement_id'] ?? '';
+$dateSortie = $valeurs['date_sortie'] ?? '';
+$dateRetour = $valeurs['date_retour_prevue'] ?? '';
+?>
+
 <h2>Nouveau prêt</h2>
 
 <?php if (!empty($erreurs)): ?>
@@ -21,7 +32,7 @@
             type="text"
             class="form-control"
             id="emprunteur"
-            name="name"
+            name="emprunteur"
             value="<?= e($nom) ?>"
             required
         >
@@ -46,7 +57,7 @@
         <select
             class="form-select"
             id="equipement"
-            name="equipement"
+            name="equipement_id"
             required
         >
             <?php foreach ($equipements as $eq): ?>
@@ -86,7 +97,7 @@
                 type="date"
                 class="form-control"
                 id="date_retour"
-                name="date_retour"
+                name="date_retour_prevue"
                 value="<?= e($dateRetour) ?>"
                 required
             >
