@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 |8:10 | 1 | connection database créée, et création de quelque fonctions dans le modéle equipement| | |
 | 9:01| 2 |chargement et test du fichier autoload et  | Fonctionnement de autoload| Lire une documentation dans php |
-|9:36 | 3 | | | |
+|9:36 | 3 |Mise en place du routage, migration des vues, créations des controleurs, gestion de pret et des retours | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -52,7 +52,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : `erreur()` permet aux contrôlleurs d'afficher les erreurs HTTP. Regrouper la validation dans le modèle évite les répétitions 
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -90,13 +90,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 - Architecture MVC
+- **Essai seul avant le prompt (durée, résultat)** : Tentative de mise en place du MVC, quelques erreurs rencontrées
+- **Prompt envoyé** : Demande d'aide pour corriger et organiser les classes, contrôleurs et modèles PHP
+- **Réponse retenue (résumé)** : Corrections progressives du code et accompagnement dans les tests
+- **Réponse rejetée ou modifiée, avec la raison** : Suggestions de modifications non conformes à la structure demandée
+- **Vérification effectuée (documentation, test, relecture du code)** : Tests des routes, des prêts, des retours et des erreurs HTTP 404 et 405
+- **Apprentissage (une phrase, avec vos mots)** : J'ai appris à organiser une application PHP avec l'architecture MVC et à séparer les responsabilités
 
 ### Échange n° 2
 
