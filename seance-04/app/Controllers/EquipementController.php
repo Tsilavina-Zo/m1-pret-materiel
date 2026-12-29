@@ -9,10 +9,13 @@ class EquipementController extends Controller
 {
     public function liste(): void
     {
-        $equipements = Equipement::tous();
+        $q = $this->requete->get('q');
 
-        $this->vue('equipements/liste', [
-            'equipements' => $equipements
+        $equipements = Equipement::tous($q);
+
+        $this->vue('liste', [
+            'equipements' => $equipements,
+            'q' => $q
         ]);
     }
 
@@ -25,7 +28,7 @@ class EquipementController extends Controller
             return;
         }
 
-        $this->vue('equipements/detail', [
+        $this->vue('detail', [
             'equipement' => $equipement
         ]);
     }
