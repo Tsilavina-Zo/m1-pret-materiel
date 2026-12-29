@@ -60,6 +60,21 @@ class Pret{
             $erreurs[] = "La date de retour prévue doit être après la date de sortie.";
         }
 
+        if (
+            !empty($valeurs['date_sortie']) &&
+            !empty($valeurs['date_retour_prevue']) &&
+            $valeurs['date_retour_prevue'] >= $valeurs['date_sortie']
+        ) {
+            $sortie = new \DateTime($valeurs['date_sortie']);
+            $retour = new \DateTime($valeurs['date_retour_prevue']);
+
+            $duree = $sortie->diff($retour)->days;
+
+            if ($duree > 14) {
+                $erreurs[] = "La durée du prêt ne peut pas dépasser 14 jours.";
+            }
+        }
+
         return $erreurs;
     }
 

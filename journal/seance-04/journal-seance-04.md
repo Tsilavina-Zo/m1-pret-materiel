@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |8:10 | 1 | connection database créée, et création de quelque fonctions dans le modéle equipement| | |
 | 9:01| 2 |chargement et test du fichier autoload et  | Fonctionnement de autoload| Lire une documentation dans php |
 |9:36 | 3 |Mise en place du routage, migration des vues, créations des controleurs, gestion de pret et des retours | | |
-| | 4 | | | |
+| 14:17| 4 |Tests automatisés des modèles, validation des prêts, vérification des équipements et nettoyage de la base temporaire | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -56,7 +56,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : L'affichage des pages et les interfaces utilisateur sans utiliser un navigateur
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -100,13 +100,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 4 – Niveau 2.
+- **Essai seul avant le prompt (durée, résultat)** : Tentative de suppression de la base temporaire, échec.
+- **Prompt envoyé** : Pourquoi la base temporaire ne peut-elle pas être supprimée ?
+- **Réponse retenue (résumé)** : Fermeture des connexions PDO et libération des requêtes SQL avant la suppression
+- **Réponse rejetée ou modifiée, avec la raison** : Première solution insuffisante, car une connexion restait ouverte
+- **Vérification effectuée (documentation, test, relecture du code)** : Exécution de php tests/modeles.php, suppression finalement réussie
+- **Apprentissage (une phrase, avec vos mots)** : Il faut fermer toutes les connexions à la base de données avant de supprimer un fichier SQLite
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
