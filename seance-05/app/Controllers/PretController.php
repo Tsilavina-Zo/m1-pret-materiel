@@ -14,6 +14,12 @@ class PretController
 
         Flight::render('formulaire', [
             'equipements' => $equipements
+        ], 'contenu');
+
+        Flight::render('layout', [
+            'titre' => 'Nouveau prêt',
+            'pageActive' => 'formulaire',
+            'contenu' => Flight::view()->get('contenu')
         ]);
     }
 
@@ -39,6 +45,12 @@ class PretController
                 'equipements' => $equipements,
                 'erreurs' => $erreurs,
                 'valeurs' => $valeurs
+            ], 'contenu');
+
+            Flight::render('layout', [
+                'titre' => 'Nouveau prêt',
+                'pageActive' => 'formulaire',
+                'contenu' => Flight::view()->get('contenu')
             ]);
 
             return;
@@ -49,9 +61,9 @@ class PretController
         Flight::redirect('/equipements');
     }
 
-    public function retour(int $id): void
+    public function retour(string $id): void
     {
-        Pret::rendre($id);
+        Pret::rendre((int) $id);
 
         Flight::redirect('/equipements');
     }
