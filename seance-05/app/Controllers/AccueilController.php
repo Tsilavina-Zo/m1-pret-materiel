@@ -8,11 +8,6 @@ class AccueilController
 {
     public function index(): void
     {
-        Flight::render('accueil', [], 'contenu');
-
-        Flight::render('layout', [
-            'titre' => 'Accueil',
-            'pageActive' => 'accueil'
-        ]);
+        afficher('accueil', [], 'Accueil');
     }
 }

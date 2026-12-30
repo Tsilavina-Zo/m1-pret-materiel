@@ -46,3 +46,14 @@ function afficher_flash(): void
     echo e($message);
     echo '</div>';
 }
+
+function afficher(string $gabarit, array $donnees, string $titre): void
+{
+    Flight::render($gabarit, $donnees, 'contenu');
+
+    Flight::render('layout', [
+        'titre' => $titre,
+        'contenu' => Flight::view()->get('contenu'),
+        'pageActive' => 'liste'
+    ]);
+}

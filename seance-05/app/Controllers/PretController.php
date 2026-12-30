@@ -12,15 +12,9 @@ class PretController
     {
         $equipements = Equipement::disponible();
 
-        Flight::render('formulaire', [
+        afficher('formulaire', [
             'equipements' => $equipements
-        ], 'contenu');
-
-        Flight::render('layout', [
-            'titre' => 'Nouveau prêt',
-            'pageActive' => 'formulaire',
-            'contenu' => Flight::view()->get('contenu')
-        ]);
+        ], 'Nouveau prêt');
     }
 
     public function enregistrer(): void
@@ -41,17 +35,11 @@ class PretController
         if (!empty($erreurs)) {
             $equipements = Equipement::disponible();
 
-            Flight::render('formulaire', [
+            afficher('formulaire', [
                 'equipements' => $equipements,
                 'erreurs' => $erreurs,
                 'valeurs' => $valeurs
-            ], 'contenu');
-
-            Flight::render('layout', [
-                'titre' => 'Nouveau prêt',
-                'pageActive' => 'formulaire',
-                'contenu' => Flight::view()->get('contenu')
-            ]);
+            ], 'Nouveau prêt');
 
             return;
         }

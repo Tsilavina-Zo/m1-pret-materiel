@@ -14,16 +14,10 @@ class EquipementController
 
         $equipements = Equipement::tous($recherche);
 
-        Flight::render('liste', [
+        afficher('liste', [
             'equipements' => $equipements,
             'q' => $recherche
-        ], 'contenu');
-
-        Flight::render('layout', [
-            'titre' => 'Liste des équipements',
-            'pageActive' => 'liste',
-            'contenu' => Flight::view()->get('contenu')
-        ]);
+        ], 'Liste des équipements');
     }
 
     public function api(): void
@@ -45,15 +39,9 @@ class EquipementController
 
         $prets = Pret::deEquipement($id);
 
-        Flight::render('detail', [
+        afficher('detail', [
             'equipement' => $equipement,
             'prets' => $prets
-        ], 'contenu');
-
-        Flight::render('layout', [
-            'titre' => 'Détail de l’équipement',
-            'pageActive' => 'liste',
-            'contenu' => Flight::view()->get('contenu')
-        ]);
+        ], 'Détail de l’équipement');
     }
 }
