@@ -7,10 +7,7 @@ define('RACINE', dirname(__DIR__));
 define('DB_FILE', sys_get_temp_dir() . '/pret_test.sqlite');
 
 require RACINE . '/config/config.php';
-require RACINE . '/app/autoload.php';
-require RACINE . '/app/Core/Database.php';
-require RACINE . '/app/Models/Equipement.php';
-require RACINE . '/app/Models/Pret.php';
+require __DIR__ . '/../vendor/autoload.php';
 
 $echecs = 0;
 
