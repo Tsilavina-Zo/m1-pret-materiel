@@ -37,8 +37,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 |14:06 | 1 | Installation de composer, remplacer autoloader par celle du composer|Comment fonctionne PSR-4 | Lire une documentation `https://www.php-fig.org/psr/psr-4/` |
 | 15:10| 2 | migration du routage, adaptation des contrôleurs, suppression de l'ancien routeur| | |
-| | 3 | | | |
-| | 4 | | | |
+| 15:53| 3 | Migration vers flight php, adaptation des requêtes http, navigation dynamique, gestion des erreurs 404| compréhension du fonctionnement de FlightPHP|consulter la documentation officielle de FlightPHP |
+|1638 | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -66,14 +66,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | Page d'accueil affichée (200 OK)| Oui|
+| `GET /equipements/2` | détail de l'équipement affiché|Oui |
+| `GET /equipements/abc` | Page 404| Oui |
+| `GET /equipements/999` | Page 404|Oui |
+| `POST /prets/nouveau` avec des données invalides |formulaire réafficher avec les erreurs |Oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | redirection vers `/equipements`| Oui|
+| `GET /prets/3/retour` (route déclarée en POST seulement) | Erreur 404| Oui|
+| `php tests/modeles.php` | 13 tests réussis| Oui|
 
 ---
 
