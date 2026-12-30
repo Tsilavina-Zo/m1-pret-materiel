@@ -57,3 +57,13 @@ function afficher(string $gabarit, array $donnees, string $titre): void
         'pageActive' => 'liste'
     ]);
 }
+
+function erreur(int $code, string $message): void
+{
+    Flight::response()->status($code);
+
+    afficher('erreur', [
+        'code' => $code,
+        'message' => $message
+    ], 'Erreur ' . $code);
+}

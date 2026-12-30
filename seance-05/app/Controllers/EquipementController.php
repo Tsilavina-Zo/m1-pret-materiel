@@ -33,7 +33,7 @@ class EquipementController
         $equipement = Equipement::trouver($id);
 
         if (!$equipement) {
-            Flight::halt(404);
+            erreur(404, 'Équipement introuvable.');
             return;
         }
 
