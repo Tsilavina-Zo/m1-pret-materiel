@@ -36,7 +36,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |14:06 | 1 | Installation de composer, remplacer autoloader par celle du composer|Comment fonctionne PSR-4 | Lire une documentation `https://www.php-fig.org/psr/psr-4/` |
-| | 2 | | | |
+| 15:10| 2 | migration du routage, adaptation des contrôleurs, suppression de l'ancien routeur| | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : c'est Flight. Flight transmet sous forme de chaîne (string) donc il faut le déclarer en string puis le caster (int) $id
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
