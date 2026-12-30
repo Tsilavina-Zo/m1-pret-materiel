@@ -51,10 +51,22 @@ function afficher(string $gabarit, array $donnees, string $titre): void
 {
     Flight::render($gabarit, $donnees, 'contenu');
 
+    $chemin = Flight::request()->url;
+
+    if ($chemin === '/') {
+        $pageActive = 'accueil';
+    } elseif ($chemin === '/equipements' || preg_match('#^/equipements/\d+$#', $chemin)) {
+        $pageActive = 'liste';
+    } elseif ($chemin === '/prets/nouveau') {
+        $pageActive = 'formulaire';
+    } else {
+        $pageActive = '';
+    }
+
     Flight::render('layout', [
         'titre' => $titre,
         'contenu' => Flight::view()->get('contenu'),
-        'pageActive' => 'liste'
+        'pageActive' => $pageActive
     ]);
 }
 
