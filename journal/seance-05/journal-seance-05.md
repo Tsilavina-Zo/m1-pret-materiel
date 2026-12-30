@@ -54,7 +54,16 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+| **Fonction** | **Séance 4 (code écrit par vous)** | **Séance 5 (Flight)** | **Lignes de code supprimées (estimation)** |
+|---|---|---|---:|
+| Lecture de la méthode et du chemin | `$_SERVER['REQUEST_METHOD']` et `chemin_courant()` avec `$_SERVER['REQUEST_URI']` et `parse_url()` | `Flight::request()` | À estimer |
+| Correspondance des routes | `repartir($methode, $chemin, $routes)` | `Flight::route('GET /equipements', [EquipementController::class, 'liste'])` | À estimer |
+| Paramètres d'URL | Extraction et transmission manuelles des paramètres par le routeur | `Flight::route('GET /equipements/@id:[0-9]+', ...)` | À estimer |
+| Lecture de GET et POST | `$_GET['q']` et `$_POST[...]` | `Flight::request()->query` et `Flight::request()->data` | À estimer |
+| Rendu des vues | `vue($gabarit, $donnees, $titre)` | `Flight::render()` | À estimer |
+| Réponses 404 et 405 | `erreur($code, $message)` dans le système personnalisé | `Flight::map('notFound', ...)` et `Flight::response()->status()` | À estimer |
+| Redirection | `rediriger()` | `Flight::redirect('/equipements')` | À estimer |
+| Chargement des classes | Chargement manuel des classes avec `require_once` | `vendor/autoload.php` et autoload PSR-4 | À estimer |
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
