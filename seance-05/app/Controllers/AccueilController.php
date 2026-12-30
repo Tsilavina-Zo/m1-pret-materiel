@@ -2,12 +2,17 @@
 
 namespace App\Controllers;
 
-use App\Core\Controller;
+use Flight;
 
-class AccueilController extends Controller
+class AccueilController
 {
     public function index(): void
     {
-        $this->vue('accueil');
+        Flight::render('accueil', [], 'contenu');
+
+        Flight::render('layout', [
+            'titre' => 'Accueil',
+            'pageActive' => 'accueil'
+        ]);
     }
 }

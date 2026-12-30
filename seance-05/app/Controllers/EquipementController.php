@@ -2,21 +2,27 @@
 
 namespace App\Controllers;
 
-use App\Core\Controller;
+use Flight;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class EquipementController extends Controller
+class EquipementController
 {
     public function liste(): void
     {
-        $q = $this->requete->get('q');
+        $recherche = trim((string) (Flight::request()->query->q ?? ''));
 
-        $equipements = Equipement::tous($q);
+        $equipements = Equipement::tous($recherche);
 
-        $this->vue('liste', [
+        Flight::render('liste', [
             'equipements' => $equipements,
-            'q' => $q
+            'q' => $recherche
+        ], 'contenu');
+
+        Flight::render('layout', [
+            'titre' => 'Liste des équipements',
+            'pageActive' => 'liste',
+            'contenu' => Flight::view()->get('contenu')
         ]);
     }
 
@@ -24,23 +30,30 @@ class EquipementController extends Controller
     {
         $equipements = Equipement::tous();
 
-        $this->json($equipements);
+        Flight::json($equipements);
     }
 
-    public function detail(int $id): void
+    public function detail(string $id): void
     {
+        $id = (int) $id;
         $equipement = Equipement::trouver($id);
 
         if (!$equipement) {
-            $this->erreur(404);
+            Flight::halt(404);
             return;
         }
 
         $prets = Pret::deEquipement($id);
 
-        $this->vue('detail', [
+        Flight::render('detail', [
             'equipement' => $equipement,
             'prets' => $prets
+        ], 'contenu');
+
+        Flight::render('layout', [
+            'titre' => 'Détail de l’équipement',
+            'pageActive' => 'liste',
+            'contenu' => Flight::view()->get('contenu')
         ]);
     }
 }

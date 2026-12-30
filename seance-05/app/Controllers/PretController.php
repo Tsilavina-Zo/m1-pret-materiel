@@ -2,30 +2,32 @@
 
 namespace App\Controllers;
 
-use App\Core\Controller;
+use Flight;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class PretController extends Controller
+class PretController
 {
     public function formulaire(): void
     {
         $equipements = Equipement::disponible();
 
-        $this->vue('formulaire', [
+        Flight::render('formulaire', [
             'equipements' => $equipements
         ]);
     }
 
     public function enregistrer(): void
     {
+        $donnees = Flight::request()->data;
+
         $valeurs = [
-            'equipement_id' => $this->requete->post('equipement_id'),
-            'emprunteur' => $this->requete->post('emprunteur'),
-            'email' => $this->requete->post('email'),
-            'date_sortie' => $this->requete->post('date_sortie'),
-            'date_retour_prevue' => $this->requete->post('date_retour_prevue'),
-            'remarques' => $this->requete->post('remarques')
+            'equipement_id' => $donnees->equipement_id,
+            'emprunteur' => $donnees->emprunteur,
+            'email' => $donnees->email,
+            'date_sortie' => $donnees->date_sortie,
+            'date_retour_prevue' => $donnees->date_retour_prevue,
+            'remarques' => $donnees->remarques
         ];
 
         $erreurs = Pret::valider($valeurs);
@@ -33,7 +35,7 @@ class PretController extends Controller
         if (!empty($erreurs)) {
             $equipements = Equipement::disponible();
 
-            $this->vue('formulaire', [
+            Flight::render('formulaire', [
                 'equipements' => $equipements,
                 'erreurs' => $erreurs,
                 'valeurs' => $valeurs
@@ -44,13 +46,13 @@ class PretController extends Controller
 
         Pret::enregistrer($valeurs);
 
-        $this->rediriger('/equipements');
+        Flight::redirect('/equipements');
     }
 
     public function retour(int $id): void
     {
         Pret::rendre($id);
 
-        $this->rediriger('/equipements');
+        Flight::redirect('/equipements');
     }
 }
