@@ -35,7 +35,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-|14:06 | 1 | | | |
+|14:06 | 1 | Installation de composer, remplacer autoloader par celle du composer|Comment fonctionne PSR-4 | Lire une documentation `https://www.php-fig.org/psr/psr-4/` |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -46,7 +46,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse :`composer.lock` contient les versions de chaque dépendances installées, on le versionne pour que tous ce qui utilise le code source ont la même environnements. `composer install` installe les versions vérouillées et `composer update` recheche ce qui ont une nouvelle version compatibles et l'installe
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
