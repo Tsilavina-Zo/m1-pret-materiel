@@ -1,0 +1,48 @@
+<?php
+
+function e(?string $texte): string
+{
+    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
+}
+
+function url(string $chemin = '/'): string
+{
+    return $chemin;
+}
+
+function classe_etat(string $etat): string
+{
+    if ($etat === 'Disponible') {
+        return 'bg-success';
+    }
+
+    if ($etat === 'Prêté') {
+        return 'bg-warning';
+    }
+
+    if ($etat === 'En panne') {
+        return 'bg-danger';
+    }
+
+    return 'bg-secondary';
+}
+
+function flash(string $message): void
+{
+    $_SESSION['flash'] = $message;
+}
+
+function afficher_flash(): void
+{
+    if (!isset($_SESSION['flash'])) {
+        return;
+    }
+
+    $message = $_SESSION['flash'];
+
+    unset($_SESSION['flash']);
+
+    echo '<div class="alert alert-success">';
+    echo e($message);
+    echo '</div>';
+}
