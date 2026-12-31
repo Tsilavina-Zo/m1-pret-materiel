@@ -38,8 +38,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |14:06 | 1 | Installation de composer, remplacer autoloader par celle du composer|Comment fonctionne PSR-4 | Lire une documentation `https://www.php-fig.org/psr/psr-4/` |
 | 15:10| 2 | migration du routage, adaptation des contrôleurs, suppression de l'ancien routeur| | |
 | 15:53| 3 | Migration vers flight php, adaptation des requêtes http, navigation dynamique, gestion des erreurs 404| compréhension du fonctionnement de FlightPHP|consulter la documentation officielle de FlightPHP |
-|1638 | 4 | | | |
-| | 5 | | | |
+|1638 | 4 | remplissage du tableau | | |
+|16:56 | 5 | | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -88,9 +88,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : Fichier Route.php ligne 152
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : Fichier Engine.php fonction methodNotFound() , dans la partie qui vérifie si l’URL correspond à une route mais que la méthode HTTP ne correspond pas. FOnction _start() ligne 702
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : Flight utilise par défaut 303
 
 ---
 
