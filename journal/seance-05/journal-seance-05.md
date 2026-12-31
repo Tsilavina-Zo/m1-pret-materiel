@@ -39,8 +39,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 15:10| 2 | migration du routage, adaptation des contrôleurs, suppression de l'ancien routeur| | |
 | 15:53| 3 | Migration vers flight php, adaptation des requêtes http, navigation dynamique, gestion des erreurs 404| compréhension du fonctionnement de FlightPHP|consulter la documentation officielle de FlightPHP |
 |1638 | 4 | remplissage du tableau | | |
-|16:56 | 5 | | | |
-| | 6 | | | |
+|16:56 | 5 | Lire le code source | | |
+| 5:24| 6 | | | |
 
 ### Questions posées par le TP
 
@@ -134,10 +134,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A - api json
+- **Démarche suivie** :ajout de route api, création de la méthode apidetail(), gestion des erreurs 404
+- **Résultat** (captures dans `journal/seance-05/captures/`) :![alt text](captures/json-s5.png)
+- **Limites constatées** : api en lecture seule
 
 ---
 
