@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU005830 |
 | **Nom et prénom** | RASAMIARIMANANA Zo Tsilavina |
 | **Date** | 30/12/26 |
-| **Durée réelle** | |
+| **Durée réelle** | 5h|
 | **Dépôt public** | https://github.com/Tsilavina-Zo/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** | |
+| **Dernier commit** | 54e484a1e1c18605dfcfe685ae9199037fab1e59|
 | **Système et version de Composer et PHP** | Windows11 et PHP 8.5.14 |
 
 ---
@@ -40,7 +40,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 15:53| 3 | Migration vers flight php, adaptation des requêtes http, navigation dynamique, gestion des erreurs 404| compréhension du fonctionnement de FlightPHP|consulter la documentation officielle de FlightPHP |
 |1638 | 4 | remplissage du tableau | | |
 |16:56 | 5 | Lire le code source | | |
-| 5:24| 6 | | | |
+| 5:24| 6 | défi A - ajouter apiDetail| | |
 
 ### Questions posées par le TP
 
@@ -67,7 +67,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : flight automatise le routage contrairement à notre routeur de la séance 4. la lecture du code source me permet de comprendre comment flight transforme les paramètres des routes en expréssions régulières
 
 ---
 
@@ -145,60 +145,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> gérer l'autoloading des classes php
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> Pour conserver les mêmes versions des dépendances sans versionner les fichiers des bibliothèques
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> Avec `Flight::route()`, qui associe une URL et une méthode HTTP à une méthode du contrôleur
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> Flight distingue les erreurs 404 et 405 selon que la route existe ou que la méthode HTTP est incorrecte
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> La logique métier (EquipementController) et les modèles de données (Equipement)
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> raison d'utilisier: simplifier le routage avec Flight::route(). raison de s'en passer: garder un contrôle total sur l'architecture
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Le fonctionnement du routage avec Flight
+- **Une notion encore floue** : regexp
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :Flight::render() dans helpers.php
+- **Part du travail assistée par l'IA** (estimation en %) : 5%
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 6** :
+  1. À compléter après installation.
+  2. À compléter après vérification.
+  3. À compléter après test.
+- **Question à poser en début de séance 6** : Comment utiliser Docker pour exécuter notre application PHP avec ses dépendances ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | 	✅ | ☐ |
+| Déclarer des routes avec contraintes | ☐ | ☐ | 	✅ | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | 	✅ | ☐ |
+| Lire le code source d'une bibliothèque | ☐ | 	✅ | ☐ | ☐ |
+| Comparer code maison et framework | ☐ | 	✅ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
-- [ ] Tag `seance-05` créé et poussé
+- [✅ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [ ✅] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [✅ ] Numéro ETU renseigné en tête de journal
+- [✅ ] Journal placé dans `journal/seance-05/` du dépôt public
+- [✅ ] Captures dans `journal/seance-05/captures/`
+- [✅ ] Sources placées dans `seance-05/`, commits poussés
+- [✅ ] Tag `seance-05` créé et poussé
